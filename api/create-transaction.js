@@ -9,7 +9,9 @@
 // esta função repassa pra Velani com a Secret Key e devolve só o necessário
 // pro front (código PIX, id da transação, validade).
 
-const VELANI_URL = "https://api.velanipagamentos.com.br/api/v1/api-gateway/v1/transactions";
+const { notifyPendingSale } = require("./_wetrackr");
+
+const VELANI_URL ="https://api.velanipagamentos.com.br/api/v1/api-gateway/v1/transactions";
 
 // Lê um cookie do header e só aceita ids simples (uuid/letras/números/-/_).
 function readCookie(header, name) {
@@ -143,6 +145,7 @@ module.exports = async (req, res) => {
     }
 
     const t = data.data || {};
+    await notifyPendingSale({ transaction: t, payload });
     return res.status(200).json({
       success: true,
       transaction_id: t.id,
