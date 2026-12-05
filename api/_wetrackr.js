@@ -10,6 +10,11 @@
 // Configuração (Vercel > Settings > Environment Variables):
 //   WETRACKR_WEBHOOK_URL = URL do webhook "Velanipag" na WeTrackr
 //                          (Integrações > Webhooks & API). Sem ela, nada é enviado.
+//   WETRACKR_WEBHOOK_SECRET = (opcional) o mesmo whsec_ colado nesse webhook da
+//                          WeTrackr. Se ele estiver lá, a WeTrackr só aceita
+//                          avisos assinados, então esta variável passa a ser obrigatória.
+
+const crypto = require("crypto");
 
 const TIMEOUT_MS = 3000;
 
@@ -43,15 +48,19 @@ async function notifyPendingSale({ transaction, payload }) {
   };
 
   // Nunca derruba a cobrança: se a WeTrackr falhar ou demorar, só registra no log.
+  const body = JSON.stringify(event);
+  const headers = { "Content-Type": "application/json", "X-Webhook-Event-Id": `created-${transaction.id}` };
+  // Se o webhook na WeTrackr tiver o segredo whsec_ da Velani, assina igual à Velani:
+  // X-Webhook-Signature = "sha256=" + HMAC-SHA256(corpo, segredo) em hex.
+  const secret = process.env.WETRACKR_WEBHOOK_SECRET;
+  if (secret) {
+    headers["X-Webhook-Signature"] = "sha256=" + crypto.createHmac("sha256", secret).update(body).digest("hex");
+  }
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
   try {
-    const r = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(event),
-      signal: controller.signal,
-    });
+    const r = await fetch(url, { method: "POST", headers, body, signal: controller.signal });
     if (!r.ok) console.error("WeTrackr recusou venda pendente:", r.status, (await r.text()).slice(0, 200));
   } catch (err) {
     console.error("Falha ao avisar WeTrackr da venda pendente:", err && err.message);
