@@ -11,6 +11,16 @@
 
 const VELANI_URL = "https://api.velanipagamentos.com.br/api/v1/api-gateway/v1/transactions";
 
+// Lê um cookie do header e só aceita ids simples (uuid/letras/números/-/_).
+function readCookie(header, name) {
+  if (!header || typeof header !== "string") return "";
+  const m = header.match(new RegExp("(?:^|;\\s*)" + name + "=([^;]*)"));
+  if (!m) return "";
+  let v;
+  try { v = decodeURIComponent(m[1]); } catch (e) { return ""; }
+  return /^[A-Za-z0-9_-]{6,100}$/.test(v) ? v : "";
+}
+
 // A Velani devolve o motivo em formatos diferentes:
 //   { message: "Valor mínimo: R$ 5,00 ..." }
 //   { message: ["amount must be ...", ...] }
@@ -86,13 +96,20 @@ module.exports = async (req, res) => {
     };
 
     // ---- UTMs (string "utm_source=x&utm_campaign=y...") ----
+    const tracking = {};
     if (body.utm && typeof body.utm === "string") {
-      const tracking = {};
       new URLSearchParams(body.utm).forEach((value, key) => {
         if (value) tracking[key] = value;
       });
-      if (Object.keys(tracking).length) payload.tracking = tracking;
     }
+    // sck = id do clique da WeTrackr (cookie wt_sck, path=/, chega em toda
+    // chamada do checkout e dos upsells). A WeTrackr casa a venda com a visita
+    // por ele; sem sck a venda fica sem atribuição.
+    if (!tracking.sck) {
+      const sck = readCookie(req.headers && req.headers.cookie, "wt_sck");
+      if (sck) tracking.sck = sck;
+    }
+    if (Object.keys(tracking).length) payload.tracking = tracking;
 
     if (process.env.VELANI_POSTBACK_URL) {
       payload.postbackUrl = process.env.VELANI_POSTBACK_URL;
