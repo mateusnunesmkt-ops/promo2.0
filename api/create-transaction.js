@@ -11,6 +11,17 @@
 
 const VELANI_URL = "https://api.velanipagamentos.com.br/api/v1/api-gateway/v1/transactions";
 
+// A Velani devolve o motivo em formatos diferentes:
+//   { message: "Valor mínimo: R$ 5,00 ..." }
+//   { message: ["amount must be ...", ...] }
+//   { error: { message: "..." } }
+function velaniErrorMessage(data) {
+  if (!data) return "";
+  const m = data.message !== undefined ? data.message : data.error && data.error.message;
+  if (Array.isArray(m)) return m.filter(Boolean).map(String).join("; ").slice(0, 300);
+  return typeof m === "string" ? m.slice(0, 300) : "";
+}
+
 module.exports = async (req, res) => {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
@@ -103,8 +114,13 @@ module.exports = async (req, res) => {
     }
 
     if (!velaniRes.ok || !data || data.success === false) {
-      const msg = (data && data.error && data.error.message) || "Falha ao gerar cobrança Pix.";
-      console.error("Erro Velani:", velaniRes.status, msg);
+      const motivo = velaniErrorMessage(data);
+      console.error("Erro Velani:", velaniRes.status, motivo || raw);
+      // 400/422 = problema nos dados do pedido (ex.: valor mínimo): mostra o motivo real.
+      // 401/403/5xx = problema de configuração/gateway: o cliente vê mensagem genérica,
+      // o motivo fica só no log da Vercel.
+      const erroDoPedido = velaniRes.status === 400 || velaniRes.status === 422;
+      const msg = erroDoPedido && motivo ? motivo : "Falha ao gerar cobrança Pix.";
       const status = velaniRes.status >= 400 && velaniRes.status < 600 ? velaniRes.status : 502;
       return res.status(status).json({ success: false, error: msg });
     }
