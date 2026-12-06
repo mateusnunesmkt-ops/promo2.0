@@ -57,6 +57,11 @@
       var v = url.searchParams.get(k) || stored(k);
       if (v) body.set(k, v);
     });
+    // Mesmo pixel forçado na tag da WeTrackr (data-wt-pixel), pra o
+    // InitiateCheckout ir pro mesmo pixel da Meta que o PageView.
+    var tag = document.querySelector('script[src*="wetrackr.com.br/wetrackr.js"]');
+    var pixel = tag && tag.getAttribute("data-wt-pixel");
+    if (pixel && /^[1-9][0-9]*$/.test(pixel)) body.set("target_pixel_id", pixel);
 
     // sendBeacon sobrevive à troca de página (o clique leva pro checkout).
     try { if (navigator.sendBeacon && navigator.sendBeacon(ENDPOINT, body)) return; } catch (e) {}
