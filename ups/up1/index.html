@@ -17,11 +17,11 @@
   
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>Garantia Estendida • Complemento do seu pedido</title>
+  <title>Escolha sua entrega • Seu pedido</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./js/helpers.js?v=20261120"></script>
   <script src="./js/pix.js?v=20261120"></script>
-  <script src="./js/upsell.js?v=20261205"></script>
+  <script src="./js/upsell.js?v=20261206e"></script>
   <style>
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
@@ -35,81 +35,74 @@
 renderUpsell({
   "nextUrl": (window.location.protocol === 'file:' ? '../up2/index.html' : '/ups/up2/'),
   "docLeft": "Seu pedido",
-  "headerSub": "Oferta opcional • Pagamento seguro via PIX",
-  "alertBadge": "Oferta opcional",
+  "headerSub": "Etapa de entrega • Pagamento seguro via PIX",
+  "alertBadge": "Escolha a entrega",
   "alertBg": "linear-gradient(135deg,#1E40AF,#1E3A8A)",
   "showProtocol": false,
   "exitTrap": false,
   "listTone": "emerald",
   "listMark": "✓",
-  "listEmoji": "✨",
+  "listEmoji": "🚚",
   "accent": "#1E40AF",
   "totalSteps": 10,
-  "slug": "garantia",
+  "slug": "entrega",
   "stepNum": 1,
-  "productName": "Garantia Estendida de 12 meses",
-  "icon": "🛡️",
-  "headerTitle": "Garantia Estendida • Complemento do seu pedido",
-  "docRight": "Complemento opcional",
-  "alertTitle": "Proteja sua compra por mais tempo",
-  "alertText": "Antes de finalizar, você pode adicionar a Garantia Estendida e ter mais 12 meses de cobertura contra defeitos de fabricação, além da garantia padrão do produto.",
-  "consequencesTitle": "O que está incluso",
+  "productName": "Entrega",
+  "icon": "🚚",
+  "headerTitle": "Escolha como receber seu pedido",
+  "docRight": "Forma de entrega",
+  "alertTitle": "Quer receber sua furadeira mais rápido?",
+  "alertText": "Seu pedido já está confirmado com entrega grátis pelos Correios. Se preferir, escolha uma entrega expressa e receba em poucos dias.",
+  "consequencesTitle": "Como funciona",
   "consequences": [
-    "12 meses extras de cobertura contra defeitos de fabricação.",
-    "Reparo ou troca do produto dentro das condições da garantia.",
-    "Atendimento prioritário para acionar a cobertura.",
-    "Contratação única, sem mensalidade."
+    "A entrega grátis pelos Correios já está garantida no seu pedido.",
+    "A entrega expressa é opcional e cobrada uma única vez via PIX.",
+    "Você recebe o código de rastreio assim que o pedido for despachado."
   ],
-  "withoutTitle": "Sem a garantia",
-  "withTitle": "Com a garantia",
+  "withoutTitle": "Entrega padrão",
+  "withTitle": "Entrega expressa",
   "without": [
-    "Apenas a garantia padrão",
-    "Prazo de cobertura menor",
-    "Atendimento comum",
-    "Sem proteção adicional"
+    "Até 10 dias úteis",
+    "Fila comum de envio",
+    "Sem custo"
   ],
   "withNow": [
-    "+12 meses de cobertura",
-    "Mais tranquilidade no uso",
-    "Atendimento prioritário",
-    "Pagamento único"
+    "De 2 a 4 dias úteis",
+    "Despacho prioritário",
+    "Rastreio ativo"
+  ],
+  "shipping": [
+    { "title": "JadLog", "desc": "Receba em até 2 dias úteis", "price": 19.5, "logo": "./img/jadlog.png", "tag": "Mais rápida" },
+    { "title": "Sedex-Express", "desc": "Receba em até 4 dias úteis", "price": 12.5, "logo": "./img/sedex.png", "tag": "Mais escolhida", "selected": true },
+    { "title": "Correios", "desc": "Frete Grátis • Receba em até 10 dias úteis", "price": 0, "logo": "./img/correios.png" }
   ],
   "offer": {
-    "badge": "Oferta Opcional",
-    "price": 17.3,
-    "priceNote": "Pagamento único • sem mensalidade",
-    "showTimer": false,
-    "ctaText": "Adicionar Garantia estendida",
-    "microcopy": "Adicione agora ao seu pedido. Valor único, pago via PIX."
+    "badge": "Escolha sua entrega",
+    "priceNote": "Pagamento único via PIX • sem mensalidade",
+    "ctaText": "Receber com",
+    "freeCtaText": "Continuar com a entrega grátis",
+    "microcopy": "A entrega escolhida é aplicada ao seu pedido assim que o PIX é confirmado."
   },
-  "downsell": {
-    "badge": "Condição especial",
-    "title": "Garantia Estendida de 6 meses",
-    "desc": "Prefere uma cobertura menor? Adicione 6 meses extras de garantia por um valor reduzido, disponível nesta página.",
-    "price": 9.9,
-    "ctaText": "Adicionar Garantia de 6 meses",
-    "warning": "Essa condição aparece só aqui. Se não quiser, é só seguir: seu pedido continua normalmente."
-  },
-  "refuseText": "Não, obrigado — seguir sem a garantia estendida",
+  "refuseText": "Manter entrega grátis pelos Correios (até 10 dias úteis)",
   "faq": [
     {
-      "q": "A garantia substitui a garantia padrão?",
-      "a": "Não. Ela é um complemento: você continua com a garantia padrão e ganha mais 12 meses de cobertura."
+      "q": "Já paguei o frete?",
+      "a": "Seu pedido já tem entrega grátis pelos Correios. A entrega expressa é um complemento opcional."
     },
     {
       "q": "É cobrança recorrente?",
-      "a": "Não. O pagamento é único, via PIX, sem mensalidades."
+      "a": "Não. O pagamento é único, via PIX."
     },
     {
-      "q": "Preciso comprar para receber meu pedido?",
-      "a": "Não. A garantia é opcional e seu pedido segue normalmente sem ela."
+      "q": "Preciso escolher uma entrega expressa?",
+      "a": "Não. Se preferir, seu pedido segue normalmente com a entrega grátis."
     }
   ],
   "trust": [
     "Pagamento seguro",
     "SSL 256 bits",
     "Compra opcional",
-    "PIX"
+    "Rastreio"
   ]
 });
 </script>

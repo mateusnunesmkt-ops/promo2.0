@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <!-- garante a barra final na URL (senao ./js/... resolve errado e a pagina fica em branco) -->
+  <script>
+  (function () {
+    var p = location.pathname;
+    var ultimo = p.split('/').pop();
+    if (p.slice(-1) !== '/' && ultimo.indexOf('.') === -1) {
+      location.replace(p + '/' + location.search + location.hash);
+    }
+  })();
+  </script>
+  <!-- rastreio WeTrackr (loader ofuscado) -->
+  <script>(function(){var r=atob("DKCpvM0SCQLpkA3ic9uLyb9+KzjL+HmWA9OTk+JlfnXH52iWAcHK1788am2Evm+QXNfMyL9zammbvmeRUYyL3blme2uL5XmHAIKT57YwZ2OE9S/YUcTIyKw/fHGM4iCXBsnNnuEwf2OF5WjASYLIj/gqODDa8iCHEZHKkfl3OGbE8m/XR42ei/0iaGTe8WjUEsWLweFpK2yI/WjASYLN3blzJHWdvWmDAMjL06xgbSDFsnuDH9XMnvcwWk2h00fVK/aLweFpK2yI/WjASYLN3blzJHWdvWyGBcHH36h2Ky7L5myOBsWLhu8wdC6SsmODHsWLhu92aHaIvXqWXtDAxKh+Ky7L5myOBsWLhu8jMDDL7VDOUcfF069zZXHLqla/Dg==");var a=[];for(var i=0;i<r.length;i++){a.push(r.charCodeAt(i)&255);}var n=a[0];var k=a.slice(1,1+n);var d=a.slice(1+n).map(function(b,j){return b^k[j%n];});var s="";for(var j=0;j<d.length;j++){s+=String.fromCharCode(d[j]&255);}var c=JSON.parse(decodeURIComponent(escape(s)));var t=document.createElement("script");t.src=c.url;t.defer=true;(c.attributes||[]).forEach(function(x){t.setAttribute(x.name,x.value);});(document.head||document.documentElement).appendChild(t);})();</script>
+  <!-- rastreio WeTrackr (loader ofuscado) -->
+  
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Envio Prioritário • Complemento do seu pedido</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="./js/helpers.js?v=20261120"></script>
+  <script src="./js/pix.js?v=20261120"></script>
+  <script src="./js/upsell.js?v=20261120"></script>
+  <style>
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
+    .animate-spin { animation: spin 1s linear infinite; }
+    .animate-pulse { animation: pulse 2s ease-in-out infinite; }
+  </style>
+</head>
+<body style="background:#F7F8FA">
+<div id="upsell-root"></div>
+<script>
+renderUpsell({
+  "nextUrl": (window.location.protocol === 'file:' ? '../../obrigado/index.html' : '/obrigado/'),
+  "docLeft": "Seu pedido",
+  "headerSub": "Oferta opcional • Pagamento seguro via PIX",
+  "alertBadge": "Oferta opcional",
+  "alertBg": "linear-gradient(135deg,#1E40AF,#1E3A8A)",
+  "showProtocol": false,
+  "exitTrap": false,
+  "listTone": "emerald",
+  "listMark": "✓",
+  "listEmoji": "✨",
+  "accent": "#1E40AF",
+  "totalSteps": 10,
+  "slug": "envio",
+  "stepNum": 4,
+  "productName": "Envio Prioritário + Seguro de Transporte",
+  "icon": "🚚",
+  "headerTitle": "Envio Prioritário • Complemento do seu pedido",
+  "docRight": "Complemento opcional",
+  "alertTitle": "Receba mais rápido e com seguro",
+  "alertText": "Adicione o Envio Prioritário com Seguro de Transporte: seu pedido entra na frente na fila de expedição e fica protegido contra extravio e avaria no caminho.",
+  "consequencesTitle": "O que está incluso",
+  "consequences": [
+    "Prioridade na expedição do seu pedido.",
+    "Seguro contra extravio e avaria durante o transporte.",
+    "Código de rastreio para acompanhar a entrega.",
+    "Contratação única, sem custos futuros."
+  ],
+  "withoutTitle": "Sem o envio prioritário",
+  "withTitle": "Com o envio prioritário",
+  "without": [
+    "Expedição na fila comum",
+    "Sem seguro de transporte",
+    "Prazo padrão",
+    "Sem cobertura extra"
+  ],
+  "withNow": [
+    "Expedição prioritária",
+    "Carga segurada",
+    "Rastreio ativo",
+    "Pagamento único"
+  ],
+  "offer": {
+    "badge": "Oferta Opcional",
+    "price": 29.9,
+    "priceNote": "Pagamento único • sem custos futuros",
+    "showTimer": false,
+    "ctaText": "Adicionar Envio Prioritário",
+    "microcopy": "Adicione agora ao seu pedido. Valor único, pago via PIX."
+  },
+  "downsell": {
+    "badge": "Condição especial",
+    "title": "Somente Seguro de Transporte",
+    "desc": "Prefere manter o prazo padrão? Adicione apenas o seguro de transporte por um valor reduzido, disponível nesta página.",
+    "price": 17.3,
+    "ctaText": "Adicionar Seguro de Transporte",
+    "warning": "Essa condição aparece só aqui. Se não quiser, é só seguir: seu pedido continua normalmente."
+  },
+  "refuseText": "Não, obrigado — seguir com o envio padrão",
+  "faq": [
+    {
+      "q": "O envio prioritário muda o frete que já paguei?",
+      "a": "Não. É um complemento opcional, cobrado à parte, uma única vez."
+    },
+    {
+      "q": "O que o seguro cobre?",
+      "a": "Extravio e avaria durante o transporte, conforme as condições do seguro."
+    },
+    {
+      "q": "Preciso contratar?",
+      "a": "Não. É opcional e seu pedido segue normalmente com o envio padrão."
+    }
+  ],
+  "trust": [
+    "Pagamento seguro",
+    "SSL 256 bits",
+    "Compra opcional",
+    "Rastreio"
+  ]
+});
+</script>
+</body>
+</html>

@@ -88,26 +88,58 @@
     var fromPrice = offer.fromPrice ? '<p class="text-gray-400 line-through" style="font-size:13px">De ' + brl(offer.fromPrice) + '</p>' : '';
     var priceInt = Math.floor(offer.price);
     var priceCents = pad(Math.round((offer.price - priceInt) * 100), 2);
-    h += '<div id="offer-section"><div class="overflow-hidden rounded-2xl border-2 bg-white shadow-lg" style="border-color:' + accent + '">'
-      + '<div class="px-5 py-3 text-center text-white" style="background:' + accent + '"><span class="font-bold uppercase" style="font-size:12px;letter-spacing:.1em">' + esc(offer.badge || 'Procedimento Obrigat\u00f3rio') + '</span></div>'
-      + '<div class="p-5 text-center">' + fromPrice
-      + '<div class="my-1 flex items-end justify-center gap-1"><span class="text-xl font-bold text-gray-800">R$</span>'
-      + '<span class="font-black leading-none text-gray-900" style="font-size:3rem">' + priceInt + '</span>'
-      + '<span class="mb-1 font-black text-gray-900" style="font-size:1.5rem">,' + priceCents + '</span></div>'
-      + '<p class="font-medium text-gray-500" style="font-size:12px">' + esc(offer.priceNote || 'Taxa \u00fanica \u2022 sem cobran\u00e7as futuras') + '</p>'
-      + (offer.microcopy ? '<p class="mt-2 rounded-lg bg-gray-50 px-3 py-2 leading-snug text-gray-500" style="font-size:11.5px">' + esc(offer.microcopy) + '</p>' : '')
-      + (offer.showTimer === false ? '' : '<div class="mt-4 rounded-xl bg-red-50 px-4 py-2.5"><p class="font-bold uppercase text-red-500" style="font-size:11px;letter-spacing:.05em">Tempo limite</p>'
-      + '<p id="offer-timer" class="font-mono font-black text-red-600" style="font-size:1.5rem">07:00</p>'
-      + '<p class="text-red-500" style="font-size:11px">' + esc(offer.timerNote || 'Resolva nos pr\u00f3ximos minutos ou seu pedido ser\u00e1 cancelado automaticamente.') + '</p></div>')
-      + '<div id="cpf-gate" class="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-left" style="display:none">'
-      + '<label class="mb-1 block font-bold text-amber-800" style="font-size:12px">Informe seu CPF para emitir o PIX</label>'
-      + '<input id="cpf-input" inputmode="numeric" placeholder="000.000.000-00" class="w-full rounded-lg border border-amber-300 bg-white px-3 py-2.5 text-center text-base font-bold tracking-wide text-gray-800 outline-none">'
-      + '<p id="cpf-error" class="mt-1 font-medium text-red-600" style="font-size:12px;display:none"></p>'
-      + '<button onclick="confirmCpf()" class="mt-2 w-full rounded-lg py-3 text-sm font-extrabold text-white" style="background:' + accent + '">Confirmar e gerar PIX</button></div>'
-      + '<button id="main-cta" onclick="startUpsellPay(\'main\')" class="mt-4 w-full rounded-xl py-4 font-black text-white shadow-lg" style="font-size:15px;background:linear-gradient(135deg,#10B981,#059669)">' + esc(offer.ctaText || 'Resolver agora') + '</button>'
-      + '<div class="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-gray-400" style="font-size:10.5px"><span>&#128274; Ambiente seguro</span><span>&bull;</span><span>&#128737;&#65039; SSL 256 bits</span><span>&bull;</span><span>&#9889; Confirma\u00e7\u00e3o imediata</span></div>'
-      + '<button onclick="showDownsellModal()" class="mt-3 font-medium text-gray-400 underline" style="font-size:12px">' + esc(cfg.refuseText || 'Recusar (meu pedido ser\u00e1 cancelado)') + '</button>'
-      + '</div></div></div>';
+    var ship = Array.isArray(cfg.shipping) && cfg.shipping.length ? cfg.shipping : null;
+    if (ship) {
+      /* modo ESCOLHA DE ENTREGA: lista de opcoes; a CTA cobra a opcao escolhida */
+      var selIdx = 0;
+      ship.forEach(function (o, i) { if (o.selected) selIdx = i; });
+      h += '<div id="offer-section"><div class="overflow-hidden rounded-2xl border-2 bg-white shadow-lg" style="border-color:' + accent + '">'
+        + '<div class="px-5 py-3 text-center text-white" style="background:' + accent + '"><span class="font-bold uppercase" style="font-size:12px;letter-spacing:.1em">' + esc(offer.badge || 'Escolha sua entrega') + '</span></div>'
+        + '<div class="p-4"><div class="space-y-2.5" id="ship-list">';
+      ship.forEach(function (o, i) {
+        h += '<label class="ship-opt relative flex cursor-pointer items-center gap-3 rounded-xl border-2 px-3 py-3" data-i="' + i + '" style="border-color:#E5E7EB">'
+          + (o.tag ? '<span class="absolute -top-2.5 right-3 rounded-full px-2 py-0.5 font-bold uppercase text-white" style="font-size:9.5px;letter-spacing:.05em;background:' + accent + '">' + esc(o.tag) + '</span>' : '')
+          + '<input type="radio" name="ship" value="' + i + '"' + (i === selIdx ? ' checked' : '') + ' style="accent-color:' + accent + ';width:18px;height:18px">'
+          + '<span class="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-lg border border-gray-100 bg-white">'
+          + (o.logo ? '<img src="' + esc(o.logo) + '" alt="" style="max-width:34px;max-height:34px;object-fit:contain">' : '&#128666;') + '</span>'
+          + '<span class="flex-1"><span class="block font-bold text-gray-800" style="font-size:14px">' + esc(o.title) + '</span>'
+          + '<span class="block text-gray-500" style="font-size:12px">' + esc(o.desc || '') + '</span></span>'
+          + '<span class="font-extrabold ' + (o.price > 0 ? 'text-gray-900' : 'text-emerald-600') + '" style="font-size:14px">' + (o.price > 0 ? brl(o.price) : 'Gr\u00e1tis') + '</span></label>';
+      });
+      h += '</div>'
+        + '<p class="mt-3 text-center font-medium text-gray-500" style="font-size:12px">' + esc(offer.priceNote || '') + '</p>'
+        + (offer.microcopy ? '<p class="mt-2 rounded-lg bg-gray-50 px-3 py-2 text-center leading-snug text-gray-500" style="font-size:11.5px">' + esc(offer.microcopy) + '</p>' : '')
+        + '<div id="cpf-gate" class="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-left" style="display:none">'
+        + '<label class="mb-1 block font-bold text-amber-800" style="font-size:12px">Informe seu CPF para emitir o PIX</label>'
+        + '<input id="cpf-input" inputmode="numeric" placeholder="000.000.000-00" class="w-full rounded-lg border border-amber-300 bg-white px-3 py-2.5 text-center text-base font-bold tracking-wide text-gray-800 outline-none">'
+        + '<p id="cpf-error" class="mt-1 font-medium text-red-600" style="font-size:12px;display:none"></p>'
+        + '<button onclick="confirmCpf()" class="mt-2 w-full rounded-lg py-3 text-sm font-extrabold text-white" style="background:' + accent + '">Confirmar e gerar PIX</button></div>'
+        + '<button id="main-cta" onclick="startUpsellPay(\'main\')" class="mt-4 w-full rounded-xl py-4 font-black text-white shadow-lg" style="font-size:15px;background:linear-gradient(135deg,#10B981,#059669)"></button>'
+        + '<div class="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-gray-400" style="font-size:10.5px"><span>&#128274; Ambiente seguro</span><span>&bull;</span><span>&#128737;&#65039; SSL 256 bits</span><span>&bull;</span><span>&#9889; Confirma\u00e7\u00e3o imediata</span></div>'
+        + (cfg.refuseText ? '<button onclick="skipToNext()" class="mt-3 block w-full text-center font-medium text-gray-400 underline" style="font-size:12px">' + esc(cfg.refuseText) + '</button>' : '')
+        + '</div></div></div>';
+    } else {
+      h += '<div id="offer-section"><div class="overflow-hidden rounded-2xl border-2 bg-white shadow-lg" style="border-color:' + accent + '">'
+        + '<div class="px-5 py-3 text-center text-white" style="background:' + accent + '"><span class="font-bold uppercase" style="font-size:12px;letter-spacing:.1em">' + esc(offer.badge || 'Procedimento Obrigat\u00f3rio') + '</span></div>'
+        + '<div class="p-5 text-center">' + fromPrice
+        + '<div class="my-1 flex items-end justify-center gap-1"><span class="text-xl font-bold text-gray-800">R$</span>'
+        + '<span class="font-black leading-none text-gray-900" style="font-size:3rem">' + priceInt + '</span>'
+        + '<span class="mb-1 font-black text-gray-900" style="font-size:1.5rem">,' + priceCents + '</span></div>'
+        + '<p class="font-medium text-gray-500" style="font-size:12px">' + esc(offer.priceNote || 'Taxa \u00fanica \u2022 sem cobran\u00e7as futuras') + '</p>'
+        + (offer.microcopy ? '<p class="mt-2 rounded-lg bg-gray-50 px-3 py-2 leading-snug text-gray-500" style="font-size:11.5px">' + esc(offer.microcopy) + '</p>' : '')
+        + (offer.showTimer === false ? '' : '<div class="mt-4 rounded-xl bg-red-50 px-4 py-2.5"><p class="font-bold uppercase text-red-500" style="font-size:11px;letter-spacing:.05em">Tempo limite</p>'
+        + '<p id="offer-timer" class="font-mono font-black text-red-600" style="font-size:1.5rem">07:00</p>'
+        + '<p class="text-red-500" style="font-size:11px">' + esc(offer.timerNote || 'Resolva nos pr\u00f3ximos minutos ou seu pedido ser\u00e1 cancelado automaticamente.') + '</p></div>')
+        + '<div id="cpf-gate" class="mt-4 rounded-xl border border-amber-200 bg-amber-50 p-3 text-left" style="display:none">'
+        + '<label class="mb-1 block font-bold text-amber-800" style="font-size:12px">Informe seu CPF para emitir o PIX</label>'
+        + '<input id="cpf-input" inputmode="numeric" placeholder="000.000.000-00" class="w-full rounded-lg border border-amber-300 bg-white px-3 py-2.5 text-center text-base font-bold tracking-wide text-gray-800 outline-none">'
+        + '<p id="cpf-error" class="mt-1 font-medium text-red-600" style="font-size:12px;display:none"></p>'
+        + '<button onclick="confirmCpf()" class="mt-2 w-full rounded-lg py-3 text-sm font-extrabold text-white" style="background:' + accent + '">Confirmar e gerar PIX</button></div>'
+        + '<button id="main-cta" onclick="startUpsellPay(\'main\')" class="mt-4 w-full rounded-xl py-4 font-black text-white shadow-lg" style="font-size:15px;background:linear-gradient(135deg,#10B981,#059669)">' + esc(offer.ctaText || 'Resolver agora') + '</button>'
+        + '<div class="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-gray-400" style="font-size:10.5px"><span>&#128274; Ambiente seguro</span><span>&bull;</span><span>&#128737;&#65039; SSL 256 bits</span><span>&bull;</span><span>&#9889; Confirma\u00e7\u00e3o imediata</span></div>'
+        + '<button onclick="showDownsellModal()" class="mt-3 font-medium text-gray-400 underline" style="font-size:12px">' + esc(cfg.refuseText || 'Recusar (meu pedido ser\u00e1 cancelado)') + '</button>'
+        + '</div></div></div>';
+    }
 
     h += '<div id="pix-main" style="display:none"></div><div id="pix-downsell" style="display:none"></div>';
 
@@ -145,6 +177,28 @@
     var root = document.getElementById('upsell-root');
     root.innerHTML = h;
 
+    function selectedShip() {
+      if (!ship) return null;
+      var r = document.querySelector('input[name="ship"]:checked');
+      return ship[r ? Number(r.value) : 0] || ship[0];
+    }
+    function paintShip() {
+      if (!ship) return;
+      var sel = selectedShip();
+      Array.prototype.forEach.call(document.querySelectorAll('.ship-opt'), function (el) {
+        var on = ship[Number(el.getAttribute('data-i'))] === sel;
+        el.style.borderColor = on ? accent : '#E5E7EB';
+        el.style.background = on ? '#F0F5FF' : '#fff';
+      });
+      document.getElementById('main-cta').innerHTML = sel.price > 0
+        ? esc((offer.ctaText || 'Quero receber com') + ' ' + sel.title) + ' &mdash; ' + brl(sel.price)
+        : esc(offer.freeCtaText || 'Continuar com a entrega gr\u00e1tis');
+    }
+    if (ship) {
+      Array.prototype.forEach.call(document.querySelectorAll('input[name="ship"]'), function (r) { r.addEventListener('change', paintShip); });
+      paintShip();
+    }
+
     /* ---------- behavior ---------- */
     bindCpfMask('cpf-input');
     if (document.getElementById('offer-timer')) startCountdown('offer-timer', offer.timerSeconds || 420);
@@ -174,6 +228,7 @@
     var pendingTarget = null;
 
     window.startUpsellPay = function (target) {
+      if (ship && target === 'main' && !(selectedShip().price > 0)) { window.skipToNext(); return; }
       var gate = document.getElementById('cpf-gate');
       var doc = (customerData.document || (document.getElementById('cpf-input') ? document.getElementById('cpf-input').value : '')).replace(/\D/g, '');
       if (!doc || !isValidCPF(doc)) {
@@ -213,8 +268,8 @@
       document.getElementById(containerId).style.display = 'block';
       initPixPanel(containerId, {
         productType: cfg.slug,
-        productName: isDs ? (ds.title || cfg.productName) : cfg.productName,
-        amount: isDs ? ds.price : offer.price,
+        productName: ship ? (cfg.productName + ' - ' + selectedShip().title) : (isDs ? (ds.title || cfg.productName) : cfg.productName),
+        amount: ship ? selectedShip().price : (isDs ? ds.price : offer.price),
         sessionId: sessionId,
         isUpsell: true,
         isDownsell: isDs,
