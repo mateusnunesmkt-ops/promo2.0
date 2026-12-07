@@ -191,7 +191,7 @@
         el.style.background = on ? '#F0F5FF' : '#fff';
       });
       document.getElementById('main-cta').innerHTML = sel.price > 0
-        ? esc((offer.ctaText || 'Quero receber com') + ' ' + sel.title) + ' &mdash; ' + brl(sel.price)
+        ? esc((offer.ctaText || 'Quero receber com') + ' ' + sel.title) + ' por ' + brl(sel.price)
         : esc(offer.freeCtaText || 'Continuar com a entrega gr\u00e1tis');
     }
     if (ship) {
