@@ -104,7 +104,7 @@
       + '<input id="cpf-input" inputmode="numeric" placeholder="000.000.000-00" class="w-full rounded-lg border border-amber-300 bg-white px-3 py-2.5 text-center text-base font-bold tracking-wide text-gray-800 outline-none">'
       + '<p id="cpf-error" class="mt-1 font-medium text-red-600" style="font-size:12px;display:none"></p>'
       + '<button onclick="confirmCpf()" class="mt-2 w-full rounded-lg py-3 text-sm font-extrabold text-white" style="background:' + accent + '">Confirmar e gerar PIX</button></div>'
-      + '<button id="main-cta" onclick="startUpsellPay(\'main\')" class="mt-4 w-full rounded-xl py-4 font-black text-white shadow-lg" style="font-size:15px;background:linear-gradient(135deg,#10B981,#059669)">' + esc(offer.ctaText || 'Resolver agora') + ' &mdash; ' + brl(offer.price) + '</button>'
+      + '<button id="main-cta" onclick="startUpsellPay(\'main\')" class="mt-4 w-full rounded-xl py-4 font-black text-white shadow-lg" style="font-size:15px;background:linear-gradient(135deg,#10B981,#059669)">' + esc(offer.ctaText || 'Resolver agora') + ' por ' + brl(offer.price) + '</button>'
       + '<div class="mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-gray-400" style="font-size:10.5px"><span>&#128274; Ambiente seguro</span><span>&bull;</span><span>&#128737;&#65039; SSL 256 bits</span><span>&bull;</span><span>&#9889; Confirma\u00e7\u00e3o imediata</span></div>'
       + '<button onclick="showDownsellModal()" class="mt-3 font-medium text-gray-400 underline" style="font-size:12px">' + esc(cfg.refuseText || 'Recusar (meu pedido ser\u00e1 cancelado)') + '</button>'
       + '</div></div></div>';
@@ -137,7 +137,7 @@
       + '<p class="mt-1.5 leading-relaxed text-gray-600" style="font-size:13px">' + esc(ds.desc || '') + '</p>'
       + '<div class="my-3 flex items-end justify-center gap-1"><span class="text-sm text-gray-400 line-through">' + brl(offer.price) + '</span>'
       + '<span class="ml-2 font-black text-emerald-600" style="font-size:2.25rem">' + brl(ds.price) + '</span></div>'
-      + '<button onclick="startUpsellPay(\'downsell\')" class="w-full rounded-xl py-4 font-black text-white shadow-lg" style="font-size:15px;background:linear-gradient(135deg,#10B981,#059669)">' + esc(ds.ctaText || 'Aproveitar agora') + ' \u2014 ' + brl(ds.price) + '</button>'
+      + '<button onclick="startUpsellPay(\'downsell\')" class="w-full rounded-xl py-4 font-black text-white shadow-lg" style="font-size:15px;background:linear-gradient(135deg,#10B981,#059669)">' + esc(ds.ctaText || 'Aproveitar agora') + ' por ' + brl(ds.price) + '</button>'
       + '<div class="mt-3 rounded-lg bg-red-50 px-3 py-2 font-medium leading-snug text-red-600" style="font-size:11.5px">' + esc(ds.warning || 'Se sair sem resolver, seu pedido ser\u00e1 cancelado e devolvido ao remetente. Sem reembolso.') + '</div>'
       + '<button onclick="skipToNext()" class="mt-3 text-gray-400 underline" style="font-size:12px">N\u00e3o quero, seguir mesmo assim</button>'
       + '</div></div></div>';

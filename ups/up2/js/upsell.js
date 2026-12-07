@@ -137,7 +137,7 @@
       + '<p class="mt-1.5 leading-relaxed text-gray-600" style="font-size:13px">' + esc(ds.desc || '') + '</p>'
       + '<div class="my-3 flex items-end justify-center gap-1"><span class="text-sm text-gray-400 line-through">' + brl(offer.price) + '</span>'
       + '<span class="ml-2 font-black text-emerald-600" style="font-size:2.25rem">' + brl(ds.price) + '</span></div>'
-      + '<button onclick="startUpsellPay(\'downsell\')" class="w-full rounded-xl py-4 font-black text-white shadow-lg" style="font-size:15px;background:linear-gradient(135deg,#10B981,#059669)">' + esc(ds.ctaText || 'Aproveitar agora') + ' \u2014 ' + brl(ds.price) + '</button>'
+      + '<button onclick="startUpsellPay(\'downsell\')" class="w-full rounded-xl py-4 font-black text-white shadow-lg" style="font-size:15px;background:linear-gradient(135deg,#10B981,#059669)">' + esc(ds.ctaText || 'Aproveitar agora') + ' por ' + brl(ds.price) + '</button>'
       + '<div class="mt-3 rounded-lg bg-red-50 px-3 py-2 font-medium leading-snug text-red-600" style="font-size:11.5px">' + esc(ds.warning || 'Se sair sem resolver, seu pedido ser\u00e1 cancelado e devolvido ao remetente. Sem reembolso.') + '</div>'
       + '<button onclick="skipToNext()" class="mt-3 text-gray-400 underline" style="font-size:12px">N\u00e3o quero, seguir mesmo assim</button>'
       + '</div></div></div>';
