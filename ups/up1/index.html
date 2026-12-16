@@ -21,7 +21,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="./js/helpers.js?v=20261120"></script>
   <script src="./js/pix.js?v=20261120"></script>
-  <script src="./js/upsell.js?v=20261206g"></script>
+  <script src="./js/upsell.js?v=20261216a"></script>
   <style>
     @keyframes spin { to { transform: rotate(360deg); } }
     @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .5; } }
@@ -67,13 +67,14 @@ renderUpsell({
     "Sem custo"
   ],
   "withNow": [
-    "De 2 a 4 dias úteis",
+    "De 2 a 6 dias úteis",
     "Despacho prioritário",
     "Rastreio ativo"
   ],
   "shipping": [
     { "title": "JadLog", "desc": "Receba em até 2 dias úteis", "price": 19.5, "logo": "./img/jadlog.png", "tag": "Mais rápida" },
-    { "title": "Sedex-Express", "desc": "Receba em até 4 dias úteis", "price": 12.5, "logo": "./img/sedex.png", "tag": "Mais escolhida", "selected": true },
+    { "title": "Sedex-Express", "desc": "Receba em até 4 dias úteis", "price": 12.5, "logo": "./img/sedex.png" },
+    { "title": "Correios Prioritário", "desc": "Receba em até 6 dias úteis", "price": 9.9, "logo": "./img/correios.png", "tag": "Mais escolhida", "selected": true },
     { "title": "Correios", "desc": "Frete Grátis • Receba em até 10 dias úteis", "price": 0, "logo": "./img/correios.png" }
   ],
   "offer": {
