@@ -142,7 +142,7 @@
         <div class="check"><i class="fas fa-check"></i></div>
         <h2>Pagamento confirmado!</h2>
         <p>Recebemos seu pagamento. Já vamos te redirecionar para os próximos passos.</p>
-        <a class="btn-primario" id="btnContinuarPago" href="../ups/up1/">Continuar</a>
+        <a class="btn-primario" id="btnContinuarPago" href="../ups/up2/">Continuar</a>
       </section>
 
       <!-- ===== expirado ===== -->
@@ -150,7 +150,7 @@
         <div class="icone"><i class="fas fa-clock"></i></div>
         <h2>O QR Code expirou</h2>
         <p style="color: var(--shopee-text-light); margin-bottom: 18px;">Gere um novo código Pix pra continuar sua compra.</p>
-        <a class="btn-primario" href="index.html">Gerar novo Pix</a>
+        <a class="btn-primario" id="btnNovoPix" href="index.html">Gerar novo Pix</a>
       </section>
 
       <div class="selos">
@@ -176,7 +176,7 @@
       const total = (ordem && ordem.total) || 0;
       const expiresAtRaw = ordem && ordem.expiresAt;
 
-      // ---- entrega os dados REAIS do comprador pra cadeia de upsell (ups/up1 -> up2 -> up3) ----
+      // ---- entrega os dados REAIS do comprador pra cadeia de upsell (ups/up2 -> up3 -> up4) ----
       // Os upsells leem localStorage.funil_nome / funil_email / funil_phone / funil_cpf / funil_session
       // e funil_utms (UTMs). Usamos sempre o que o cliente digitou no checkout - nunca inventa dado.
       function entregarDadosParaUpsell() {
@@ -305,6 +305,13 @@
       // ---- polling do status da transacao ----
       var pollTimer = null;
       var qsAtual = window.location.search;
+      (function () {
+        // 'Gerar novo Pix' volta pro checkout com a mesma oferta (front ou back) e UTMs
+        var novo = document.getElementById('btnNovoPix');
+        if (!novo) return;
+        var p = new URLSearchParams(qsAtual); p.delete('id');
+        var q = p.toString(); if (q) novo.setAttribute('href', 'index.html?' + q);
+      })();
 
       function verificarStatus() {
         fetch('/api/transaction-status?id=' + encodeURIComponent(transactionId), { cache: 'no-store' })

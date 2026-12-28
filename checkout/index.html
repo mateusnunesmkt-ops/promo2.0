@@ -336,12 +336,19 @@
       } catch (error) { console.warn('Não foi possível salvar o carrinho:', error); }
     }
 
+    // Preço por oferta: /checkout/ = front (R$ 69,83); /checkout/?oferta=back = back (R$ 49,90)
+    const PRECOS_OFERTA = { front: 69.83, back: 49.90 };
+    function precoDaOferta() {
+      const oferta = new URLSearchParams(window.location.search).get('oferta');
+      return PRECOS_OFERTA[oferta] || PRECOS_OFERTA.front;
+    }
+
     function adicionarProdutoFixo() {
       const PRODUTO_FIXO_ID = 'FIXO_FURADEIRA_48V';
       const produtoFixo = {
         produtoId: PRODUTO_FIXO_ID,
         titulo: 'Furadeira Parafusadeira de impacto 1/2" a Bateria 48V Brushless com 2 Baterias',
-        preco: 69.83,
+        preco: precoDaOferta(),
         precoComparacao: 497.90,
         preco_comparacao: 497.90,
         imagem: '../images/1m.png',

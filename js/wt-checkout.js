@@ -1,6 +1,6 @@
 /*
  * wt-checkout.js — avisa a WeTrackr "begin_checkout" (Iniciar Checkout no funil)
- * quando o cliente clica num link do checkout externo.
+ * quando o cliente clica num link do checkout (externo ou o nosso /checkout/).
  *
  * Por quê: o wetrackr.js só reconhece checkouts da Hubla, Kiwify, Hotmart e
  * Cakto. O nosso checkout (pagamentosegurocheckout.space) não está na lista,
@@ -15,6 +15,8 @@
   var DASHBOARD = "SOHCJ7XV";
   var ENDPOINT = "https://api.wetrackr.com.br/api/track/navigation";
   var CHECKOUT_HOSTS = ["pagamentosegurocheckout.space"];
+  // Checkout próprio (Pix via API Velani), no mesmo domínio do site.
+  var CHECKOUT_PATH = /^\/checkout(\/|$)/;
   var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
 
   function getCookie(name) {
@@ -74,13 +76,30 @@
     } catch (e) {}
   }
 
+  function isCheckoutLink(u) {
+    if (isCheckoutHost(u.hostname)) return true;
+    return u.hostname === location.hostname && CHECKOUT_PATH.test(u.pathname);
+  }
+
+  // Leva as UTMs/sck da URL do anúncio pro /checkout/ (ele lê da própria URL).
+  function carryQuery(a, u) {
+    if (u.hostname !== location.hostname || !location.search) return;
+    var cur = new URLSearchParams(location.search), changed = false;
+    cur.forEach(function (v, k) {
+      if (!u.searchParams.has(k)) { u.searchParams.set(k, v); changed = true; }
+    });
+    if (changed) a.setAttribute("href", u.pathname + u.search + u.hash);
+  }
+
   var sentThisPage = false;
   document.addEventListener("click", function (e) {
     var a = e.target && e.target.closest ? e.target.closest("a[href]") : null;
-    if (!a || sentThisPage) return;
-    try {
-      if (!isCheckoutHost(new URL(a.href, location.href).hostname)) return;
-    } catch (err) { return; }
+    if (!a) return;
+    var u;
+    try { u = new URL(a.href, location.href); } catch (err) { return; }
+    if (!isCheckoutLink(u)) return;
+    carryQuery(a, u);
+    if (sentThisPage) return;
     sentThisPage = true;
     sendBeginCheckout();
   }, true);
